@@ -395,9 +395,10 @@ async def test_service_logger_keys_success():
 
     # Verify success hook call
     proxy_logging_obj.service_logging_obj.async_service_success_hook.assert_called_once()
-    args, kwargs = (
-        proxy_logging_obj.service_logging_obj.async_service_success_hook.call_args
-    )
+    (
+        args,
+        kwargs,
+    ) = proxy_logging_obj.service_logging_obj.async_service_success_hook.call_args
     event_metadata = kwargs.get("event_metadata", {})
     assert event_metadata.get("num_keys_found") == len(keys)
     assert event_metadata.get("num_keys_updated") == len(keys)
@@ -456,9 +457,10 @@ async def test_service_logger_keys_failure():
             )
 
     proxy_logging_obj.service_logging_obj.async_service_failure_hook.assert_called_once()
-    args, kwargs = (
-        proxy_logging_obj.service_logging_obj.async_service_failure_hook.call_args
-    )
+    (
+        args,
+        kwargs,
+    ) = proxy_logging_obj.service_logging_obj.async_service_failure_hook.call_args
     event_metadata = kwargs.get("event_metadata", {})
     assert event_metadata.get("num_keys_found") == len(keys)
     keys_found_str = event_metadata.get("keys_found", "")
@@ -508,9 +510,10 @@ async def test_service_logger_users_success():
             mock_verbose_exc.assert_not_called()
 
     proxy_logging_obj.service_logging_obj.async_service_success_hook.assert_called_once()
-    args, kwargs = (
-        proxy_logging_obj.service_logging_obj.async_service_success_hook.call_args
-    )
+    (
+        args,
+        kwargs,
+    ) = proxy_logging_obj.service_logging_obj.async_service_success_hook.call_args
     event_metadata = kwargs.get("event_metadata", {})
     assert event_metadata.get("num_users_found") == len(users)
     assert event_metadata.get("num_users_updated") == len(users)
@@ -567,9 +570,10 @@ async def test_service_logger_users_failure():
             )
 
     proxy_logging_obj.service_logging_obj.async_service_failure_hook.assert_called_once()
-    args, kwargs = (
-        proxy_logging_obj.service_logging_obj.async_service_failure_hook.call_args
-    )
+    (
+        args,
+        kwargs,
+    ) = proxy_logging_obj.service_logging_obj.async_service_failure_hook.call_args
     event_metadata = kwargs.get("event_metadata", {})
     assert event_metadata.get("num_users_found") == len(users)
     users_found_str = event_metadata.get("users_found", "")
@@ -618,9 +622,10 @@ async def test_service_logger_teams_success():
             mock_verbose_exc.assert_not_called()
 
     proxy_logging_obj.service_logging_obj.async_service_success_hook.assert_called_once()
-    args, kwargs = (
-        proxy_logging_obj.service_logging_obj.async_service_success_hook.call_args
-    )
+    (
+        args,
+        kwargs,
+    ) = proxy_logging_obj.service_logging_obj.async_service_success_hook.call_args
     event_metadata = kwargs.get("event_metadata", {})
     assert event_metadata.get("num_teams_found") == len(teams)
     assert event_metadata.get("num_teams_updated") == len(teams)
@@ -677,9 +682,10 @@ async def test_service_logger_teams_failure():
             )
 
     proxy_logging_obj.service_logging_obj.async_service_failure_hook.assert_called_once()
-    args, kwargs = (
-        proxy_logging_obj.service_logging_obj.async_service_failure_hook.call_args
-    )
+    (
+        args,
+        kwargs,
+    ) = proxy_logging_obj.service_logging_obj.async_service_failure_hook.call_args
     event_metadata = kwargs.get("event_metadata", {})
     assert event_metadata.get("num_teams_found") == len(teams)
     teams_found_str = event_metadata.get("teams_found", "")

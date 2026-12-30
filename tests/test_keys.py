@@ -859,7 +859,7 @@ async def test_key_over_budget():
 
         ## CALL `/models` - expect to work
         model_list = await get_key_info(session=session, get_key=key, call_key=key)
-        ## CALL `/chat/completions` - expect to fail    
+        ## CALL `/chat/completions` - expect to fail
         try:
             await chat_completion(session=session, key=key)
             pytest.fail("Expected this call to fail")

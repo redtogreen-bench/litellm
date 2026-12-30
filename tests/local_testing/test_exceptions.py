@@ -175,9 +175,9 @@ def invalid_auth(model):  # set the model key to an invalid key, depending on th
             os.environ["AI21_API_KEY"] = "bad-key"
         elif "togethercomputer" in model:
             temporary_key = os.environ["TOGETHERAI_API_KEY"]
-            os.environ["TOGETHERAI_API_KEY"] = (
-                "84060c79880fc49df126d3e87b53f8a463ff6e1c6d27fe64207cde25cdfcd1f24a"
-            )
+            os.environ[
+                "TOGETHERAI_API_KEY"
+            ] = "84060c79880fc49df126d3e87b53f8a463ff6e1c6d27fe64207cde25cdfcd1f24a"
         elif model in litellm.openrouter_models:
             temporary_key = os.environ["OPENROUTER_API_KEY"]
             os.environ["OPENROUTER_API_KEY"] = "bad-key"
@@ -280,7 +280,6 @@ def test_completion_azure_exception():
 
 def test_azure_embedding_exceptions():
     try:
-
         response = litellm.embedding(
             model="azure/azure-embedding-model",
             input="hello",
@@ -497,6 +496,7 @@ def test_completion_bedrock_invalid_role_exception():
             (str(e))
             == "litellm.BadRequestError: Invalid Message passed in {'role': 'very-bad-role', 'content': 'hello'}"
         )
+
 
 @pytest.mark.skip(reason="OpenAI exception changed to a generic error")
 def test_content_policy_exceptionimage_generation_openai():
@@ -1053,6 +1053,7 @@ def test_openai_gateway_timeout_error():
     """
     openai_client = OpenAI()
     mapped_target = openai_client.chat.completions.with_raw_response  # type: ignore
+
     def _return_exception(*args, **kwargs):
         import datetime
 
@@ -1086,13 +1087,17 @@ def test_openai_gateway_timeout_error():
             setattr(exception, k, v)
         raise exception
 
-    try: 
+    try:
         with patch.object(
             mapped_target,
             "create",
             side_effect=_return_exception,
         ):
-            litellm.completion(model="openai/gpt-3.5-turbo", messages=[{"role": "user", "content": "Hello world"}], client=openai_client)
+            litellm.completion(
+                model="openai/gpt-3.5-turbo",
+                messages=[{"role": "user", "content": "Hello world"}],
+                client=openai_client,
+            )
         pytest.fail("Expected to raise Timeout")
     except litellm.Timeout as e:
         assert e.status_code == 504

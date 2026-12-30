@@ -19,13 +19,15 @@ async def test_get_openai_compatible_provider_info():
     """
     config = AzureAIStudioConfig()
 
-    api_base, dynamic_api_key, custom_llm_provider = (
-        config._get_openai_compatible_provider_info(
-            model="azure_ai/gpt-4o-mini",
-            api_base="https://my-base",
-            api_key="my-key",
-            custom_llm_provider="azure_ai",
-        )
+    (
+        api_base,
+        dynamic_api_key,
+        custom_llm_provider,
+    ) = config._get_openai_compatible_provider_info(
+        model="azure_ai/gpt-4o-mini",
+        api_base="https://my-base",
+        api_key="my-key",
+        custom_llm_provider="azure_ai",
     )
 
     assert custom_llm_provider == "azure"

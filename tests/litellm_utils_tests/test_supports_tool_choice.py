@@ -166,6 +166,6 @@ async def test_supports_tool_choice():
         )
         tool_choice_in_params = "tool_choice" in supported_params
 
-        assert supports_tool_choice_result == tool_choice_in_params, (
-            f"Tool choice support mismatch for {model_name}. supports_tool_choice() returned: {supports_tool_choice_result}, tool_choice in supported params: {tool_choice_in_params}"
-        )
+        assert (
+            supports_tool_choice_result == tool_choice_in_params
+        ), f"Tool choice support mismatch for {model_name}. supports_tool_choice() returned: {supports_tool_choice_result}, tool_choice in supported params: {tool_choice_in_params}"

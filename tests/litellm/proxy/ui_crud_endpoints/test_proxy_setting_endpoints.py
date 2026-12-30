@@ -77,7 +77,6 @@ def mock_auth(monkeypatch):
 
 
 class TestProxySettingEndpoints:
-
     def test_get_internal_user_settings(self, mock_proxy_config, mock_auth):
         """Test getting the internal user settings"""
         response = client.get("/get/internal_user_settings")

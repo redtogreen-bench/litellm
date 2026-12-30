@@ -256,7 +256,6 @@ def test_anthropic_tool_streaming():
     for chunk in anthropic_chunk_list:
         parsed_chunk = response_iter.chunk_parser(chunk)
         if tool_use := parsed_chunk.get("tool_use"):
-
             # We only increment when a new block starts
             if tool_use.get("id") is not None:
                 correct_tool_index += 1
@@ -895,7 +894,7 @@ def test_anthropic_citations_api():
     """
     from litellm import completion
 
-    try: 
+    try:
         resp = completion(
             model="claude-3-5-sonnet-20241022",
             messages=[
@@ -1001,7 +1000,6 @@ def test_anthropic_thinking_output(model):
     assert resp.choices[0].message.thinking_blocks[0]["signature"] is not None
 
 
-
 @pytest.mark.parametrize(
     "model",
     [
@@ -1038,12 +1036,13 @@ def test_anthropic_thinking_output_stream(model):
                 print(chunk.choices[0].delta.thinking_blocks[0])
                 if chunk.choices[0].delta.thinking_blocks[0].get("signature"):
                     signature_block_exists = True
-                    assert chunk.choices[0].delta.thinking_blocks[0]["type"] == "thinking"
+                    assert (
+                        chunk.choices[0].delta.thinking_blocks[0]["type"] == "thinking"
+                    )
         assert reasoning_content_exists
         assert signature_block_exists
     except litellm.Timeout:
         pytest.skip("Model is timing out")
-
 
 
 def test_anthropic_custom_headers():
@@ -1120,7 +1119,6 @@ def test_anthropic_thinking_in_assistant_message(model):
     response = litellm.completion(**params)
 
     assert response is not None
-
 
 
 @pytest.mark.parametrize(

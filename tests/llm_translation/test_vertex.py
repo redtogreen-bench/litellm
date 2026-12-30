@@ -152,7 +152,6 @@ def test_build_vertex_schema():
     ],
 )
 def test_vertex_tool_params(tools, key):
-
     optional_params = get_optional_params(
         model="gemini-1.5-pro",
         custom_llm_provider="vertex_ai",
@@ -1127,7 +1126,6 @@ def test_logprobs():
     mock_response.json.return_value = response_body
 
     with patch.object(client, "post", return_value=mock_response):
-
         resp = litellm.completion(
             model="gemini/gemini-1.5-flash-002",
             messages=[
@@ -1407,5 +1405,3 @@ def test_aaavertex_embeddings_distances(
         )
         print("text_response: ", text_response)
         text_embedding = text_response.data[0].embedding
-
-

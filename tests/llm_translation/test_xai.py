@@ -150,7 +150,7 @@ def test_xai_message_name_filtering():
         {
             "role": "system",
             "content": "*I press the green button*",
-            "name": "example_user"
+            "name": "example_user",
         },
         {"role": "user", "content": "Hello", "name": "John"},
         {"role": "assistant", "content": "Hello", "name": "Jane"},

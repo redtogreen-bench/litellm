@@ -10,7 +10,9 @@ from litellm.proxy.client.cli.main import cli
 
 @pytest.fixture
 def mock_credentials_client():
-    with patch("litellm.proxy.client.cli.commands.credentials.CredentialsManagementClient") as mock:
+    with patch(
+        "litellm.proxy.client.cli.commands.credentials.CredentialsManagementClient"
+    ) as mock:
         yield mock
 
 
@@ -128,7 +130,9 @@ def test_create_credential_http_error(cli_runner, mock_credentials_client):
     mock_error_response = MagicMock()
     mock_error_response.status_code = 400
     mock_error_response.json.return_value = {"error": "Invalid request"}
-    mock_instance.create.side_effect = requests.exceptions.HTTPError(response=mock_error_response)
+    mock_instance.create.side_effect = requests.exceptions.HTTPError(
+        response=mock_error_response
+    )
 
     # Run command
     result = cli_runner.invoke(
@@ -172,7 +176,9 @@ def test_delete_credential_http_error(cli_runner, mock_credentials_client):
     mock_error_response = MagicMock()
     mock_error_response.status_code = 404
     mock_error_response.json.return_value = {"error": "Credential not found"}
-    mock_instance.delete.side_effect = requests.exceptions.HTTPError(response=mock_error_response)
+    mock_instance.delete.side_effect = requests.exceptions.HTTPError(
+        response=mock_error_response
+    )
 
     # Run command
     result = cli_runner.invoke(cli, ["credentials", "delete", "test-cred"])
@@ -199,4 +205,4 @@ def test_get_credential_success(cli_runner, mock_credentials_client):
     assert result.exit_code == 0
     output_data = json.loads(result.output)
     assert output_data == mock_response
-    mock_instance.get.assert_called_once_with("test-cred") 
+    mock_instance.get.assert_called_once_with("test-cred")

@@ -51,7 +51,10 @@ def test_list_request_no_auth(base_url):
     "base_url,expected",
     [
         ("http://localhost:8000", "http://localhost:8000/models"),
-        ("http://localhost:8000/", "http://localhost:8000/models"),  # With trailing slash
+        (
+            "http://localhost:8000/",
+            "http://localhost:8000/models",
+        ),  # With trailing slash
         ("https://api.example.com", "https://api.example.com/models"),
         ("http://127.0.0.1:3000", "http://127.0.0.1:3000/models"),
     ],
@@ -65,7 +68,12 @@ def test_list_url_variants(base_url, expected):
 
 def test_list_with_mock_response(client, requests_mock):
     """Test the full list execution with a mocked response"""
-    mock_data = {"data": [{"id": "gpt-4", "type": "model"}, {"id": "gpt-3.5-turbo", "type": "model"}]}
+    mock_data = {
+        "data": [
+            {"id": "gpt-4", "type": "model"},
+            {"id": "gpt-3.5-turbo", "type": "model"},
+        ]
+    }
     requests_mock.get("http://localhost:8000/models", json=mock_data)
 
     response = client.list()
@@ -76,7 +84,11 @@ def test_list_with_mock_response(client, requests_mock):
 
 def test_list_unauthorized_error(client, requests_mock):
     """Test that list raises UnauthorizedError for 401 responses"""
-    requests_mock.get("http://localhost:8000/models", status_code=401, json={"error": "Invalid API key"})
+    requests_mock.get(
+        "http://localhost:8000/models",
+        status_code=401,
+        json={"error": "Invalid API key"},
+    )
 
     with pytest.raises(UnauthorizedError) as exc_info:
         client.list()
@@ -85,7 +97,11 @@ def test_list_unauthorized_error(client, requests_mock):
 
 def test_list_other_errors(client, requests_mock):
     """Test that list raises normal HTTPError for non-401 errors"""
-    requests_mock.get("http://localhost:8000/models", status_code=500, json={"error": "Internal Server Error"})
+    requests_mock.get(
+        "http://localhost:8000/models",
+        status_code=500,
+        json={"error": "Internal Server Error"},
+    )
 
     with pytest.raises(requests.exceptions.HTTPError) as exc_info:
         client.list()
@@ -114,7 +130,12 @@ def test_client_initialization_strips_trailing_slash():
 
 def test_list_with_mock_response(client, requests_mock):
     """Test the full list execution with a mocked response"""
-    mock_data = {"data": [{"id": "gpt-4", "type": "model"}, {"id": "gpt-3.5-turbo", "type": "model"}]}
+    mock_data = {
+        "data": [
+            {"id": "gpt-4", "type": "model"},
+            {"id": "gpt-3.5-turbo", "type": "model"},
+        ]
+    }
     requests_mock.get("http://localhost:8000/models", json=mock_data)
 
     response = client.list()
@@ -125,7 +146,11 @@ def test_list_with_mock_response(client, requests_mock):
 
 def test_list_unauthorized_error(client, requests_mock):
     """Test that list raises UnauthorizedError for 401 responses"""
-    requests_mock.get("http://localhost:8000/models", status_code=401, json={"error": "Invalid API key"})
+    requests_mock.get(
+        "http://localhost:8000/models",
+        status_code=401,
+        json={"error": "Invalid API key"},
+    )
 
     with pytest.raises(UnauthorizedError) as exc_info:
         client.list()
@@ -134,7 +159,11 @@ def test_list_unauthorized_error(client, requests_mock):
 
 def test_list_other_errors(client, requests_mock):
     """Test that list raises normal HTTPError for non-401 errors"""
-    requests_mock.get("http://localhost:8000/models", status_code=500, json={"error": "Internal Server Error"})
+    requests_mock.get(
+        "http://localhost:8000/models",
+        status_code=500,
+        json={"error": "Internal Server Error"},
+    )
 
     with pytest.raises(requests.exceptions.HTTPError) as exc_info:
         client.list()
@@ -192,7 +221,12 @@ def test_new_request_creation(client, base_url, api_key):
     model_params = {"model": "openai/gpt-4", "api_base": "https://api.openai.com/v1"}
     model_info = {"description": "GPT-4 model", "metadata": {"version": "1.0"}}
 
-    request = client.new(model_name=model_name, model_params=model_params, model_info=model_info, return_request=True)
+    request = client.new(
+        model_name=model_name,
+        model_params=model_params,
+        model_info=model_info,
+        return_request=True,
+    )
 
     # Check request method and URL
     assert request.method == "POST"
@@ -203,7 +237,11 @@ def test_new_request_creation(client, base_url, api_key):
     assert request.headers["Authorization"] == f"Bearer {api_key}"
 
     # Check request body
-    assert request.json == {"model_name": model_name, "litellm_params": model_params, "model_info": model_info}
+    assert request.json == {
+        "model_name": model_name,
+        "litellm_params": model_params,
+        "model_info": model_info,
+    }
 
 
 def test_new_without_model_info(client):
@@ -211,7 +249,9 @@ def test_new_without_model_info(client):
     model_name = "gpt-4"
     model_params = {"model": "openai/gpt-4", "api_base": "https://api.openai.com/v1"}
 
-    request = client.new(model_name=model_name, model_params=model_params, return_request=True)
+    request = client.new(
+        model_name=model_name, model_params=model_params, return_request=True
+    )
 
     # Check request body doesn't include model_info
     assert request.json == {"model_name": model_name, "litellm_params": model_params}
@@ -237,7 +277,9 @@ def test_new_unauthorized_error(client, requests_mock):
     model_params = {"model": "openai/gpt-4"}
 
     # Mock a 401 response
-    requests_mock.post(f"{client._base_url}/model/new", status_code=401, json={"error": "Unauthorized"})
+    requests_mock.post(
+        f"{client._base_url}/model/new", status_code=401, json={"error": "Unauthorized"}
+    )
 
     with pytest.raises(UnauthorizedError):
         client.new(model_name=model_name, model_params=model_params)
@@ -278,7 +320,11 @@ def test_delete_unauthorized_error(client, requests_mock):
     model_id = "model-123"
 
     # Mock a 401 response
-    requests_mock.post(f"{client._base_url}/model/delete", status_code=401, json={"error": "Unauthorized"})
+    requests_mock.post(
+        f"{client._base_url}/model/delete",
+        status_code=401,
+        json={"error": "Unauthorized"},
+    )
 
     with pytest.raises(UnauthorizedError):
         client.delete(model_id=model_id)
@@ -289,7 +335,11 @@ def test_delete_404_error(client, requests_mock):
     model_id = "model-123"
 
     # Mock a 404 response
-    requests_mock.post(f"{client._base_url}/model/delete", status_code=404, json={"error": "Model not found"})
+    requests_mock.post(
+        f"{client._base_url}/model/delete",
+        status_code=404,
+        json={"error": "Model not found"},
+    )
 
     with pytest.raises(NotFoundError) as exc_info:
         client.delete(model_id=model_id)
@@ -317,7 +367,11 @@ def test_delete_other_errors(client, requests_mock):
     model_id = "model-123"
 
     # Mock a 500 response
-    requests_mock.post(f"{client._base_url}/model/delete", status_code=500, json={"error": "Internal Server Error"})
+    requests_mock.post(
+        f"{client._base_url}/model/delete",
+        status_code=500,
+        json={"error": "Internal Server Error"},
+    )
 
     with pytest.raises(requests.exceptions.HTTPError) as exc_info:
         client.delete(model_id=model_id)
@@ -343,7 +397,10 @@ def test_info_success(client, requests_mock):
             {
                 "model_name": "gpt-4",
                 "model_info": {"id": "model-123", "description": "GPT-4 model"},
-                "litellm_params": {"model": "openai/gpt-4", "api_base": "https://api.openai.com/v1"},
+                "litellm_params": {
+                    "model": "openai/gpt-4",
+                    "api_base": "https://api.openai.com/v1",
+                },
             },
             {
                 "model_name": "gpt-3.5-turbo",
@@ -364,7 +421,11 @@ def test_info_success(client, requests_mock):
 
 def test_info_unauthorized(client, requests_mock):
     """Test that info raises UnauthorizedError for unauthorized requests"""
-    requests_mock.get(f"{client._base_url}/v1/model/info", status_code=401, json={"error": "Unauthorized"})
+    requests_mock.get(
+        f"{client._base_url}/v1/model/info",
+        status_code=401,
+        json={"error": "Unauthorized"},
+    )
 
     with pytest.raises(UnauthorizedError) as exc_info:
         client.info()
@@ -373,7 +434,11 @@ def test_info_unauthorized(client, requests_mock):
 
 def test_info_server_error(client, requests_mock):
     """Test that info raises HTTPError for server errors"""
-    requests_mock.get(f"{client._base_url}/v1/model/info", status_code=500, json={"error": "Internal Server Error"})
+    requests_mock.get(
+        f"{client._base_url}/v1/model/info",
+        status_code=500,
+        json={"error": "Internal Server Error"},
+    )
 
     with pytest.raises(requests.exceptions.HTTPError) as exc_info:
         client.info()
@@ -410,12 +475,16 @@ def test_get_invalid_params():
     # Test with no parameters
     with pytest.raises(ValueError) as exc_info:
         client.get()
-    assert "Exactly one of model_id or model_name must be provided" in str(exc_info.value)
+    assert "Exactly one of model_id or model_name must be provided" in str(
+        exc_info.value
+    )
 
     # Test with both parameters
     with pytest.raises(ValueError) as exc_info:
         client.get(model_id="123", model_name="gpt-4")
-    assert "Exactly one of model_id or model_name must be provided" in str(exc_info.value)
+    assert "Exactly one of model_id or model_name must be provided" in str(
+        exc_info.value
+    )
 
 
 def test_get_success_by_id(client, requests_mock):
@@ -427,7 +496,10 @@ def test_get_success_by_id(client, requests_mock):
             {
                 "model_name": "gpt-4",
                 "model_info": {"id": model_id},
-                "litellm_params": {"model": "openai/gpt-4", "api_base": "https://api.openai.com/v1"},
+                "litellm_params": {
+                    "model": "openai/gpt-4",
+                    "api_base": "https://api.openai.com/v1",
+                },
             },
         ]
     }
@@ -444,7 +516,11 @@ def test_get_success_by_name(client, requests_mock):
     model_name = "gpt-4"
     mock_models = {
         "data": [
-            {"model_name": model_name, "model_info": {"id": "model-123"}, "litellm_params": {"model": "openai/gpt-4"}}
+            {
+                "model_name": model_name,
+                "model_info": {"id": "model-123"},
+                "litellm_params": {"model": "openai/gpt-4"},
+            }
         ]
     }
 
@@ -461,7 +537,11 @@ def test_get_not_found(client, requests_mock):
     # Mock successful response but with no matching model
     requests_mock.get(
         f"{client._base_url}/v1/model/info",
-        json={"data": [{"model_name": "gpt-3.5-turbo", "model_info": {"id": "other-model"}}]},
+        json={
+            "data": [
+                {"model_name": "gpt-3.5-turbo", "model_info": {"id": "other-model"}}
+            ]
+        },
     )
 
     with pytest.raises(NotFoundError) as exc_info:
@@ -474,7 +554,11 @@ def test_get_unauthorized(client, requests_mock):
     """Test that get raises UnauthorizedError for unauthorized requests"""
     model_id = "model-123"
 
-    requests_mock.get(f"{client._base_url}/v1/model/info", status_code=401, json={"error": "Unauthorized"})
+    requests_mock.get(
+        f"{client._base_url}/v1/model/info",
+        status_code=401,
+        json={"error": "Unauthorized"},
+    )
 
     with pytest.raises(UnauthorizedError) as exc_info:
         client.get(model_id=model_id)
@@ -485,7 +569,11 @@ def test_get_server_error(client, requests_mock):
     """Test that get raises HTTPError for server errors"""
     model_id = "model-123"
 
-    requests_mock.get(f"{client._base_url}/v1/model/info", status_code=500, json={"error": "Internal Server Error"})
+    requests_mock.get(
+        f"{client._base_url}/v1/model/info",
+        status_code=500,
+        json={"error": "Internal Server Error"},
+    )
 
     with pytest.raises(requests.exceptions.HTTPError) as exc_info:
         client.get(model_id=model_id)
@@ -498,7 +586,12 @@ def test_update_request_creation(client, base_url, api_key):
     model_params = {"model": "openai/gpt-4", "api_base": "https://api.openai.com/v1"}
     model_info = {"description": "Updated GPT-4 model", "metadata": {"version": "2.0"}}
 
-    request = client.update(model_id=model_id, model_params=model_params, model_info=model_info, return_request=True)
+    request = client.update(
+        model_id=model_id,
+        model_params=model_params,
+        model_info=model_info,
+        return_request=True,
+    )
 
     # Check request method and URL
     assert request.method == "POST"
@@ -509,7 +602,11 @@ def test_update_request_creation(client, base_url, api_key):
     assert request.headers["Authorization"] == f"Bearer {api_key}"
 
     # Check request body
-    assert request.json == {"id": model_id, "litellm_params": model_params, "model_info": model_info}
+    assert request.json == {
+        "id": model_id,
+        "litellm_params": model_params,
+        "model_info": model_info,
+    }
 
 
 def test_update_without_model_info(client):
@@ -517,7 +614,9 @@ def test_update_without_model_info(client):
     model_id = "model-123"
     model_params = {"model": "openai/gpt-4", "api_base": "https://api.openai.com/v1"}
 
-    request = client.update(model_id=model_id, model_params=model_params, return_request=True)
+    request = client.update(
+        model_id=model_id, model_params=model_params, return_request=True
+    )
 
     # Check request body doesn't include model_info
     assert request.json == {"id": model_id, "litellm_params": model_params}
@@ -527,7 +626,11 @@ def test_update_mock_response(client, requests_mock):
     """Test update with a mocked successful response"""
     model_id = "model-123"
     model_params = {"model": "openai/gpt-4"}
-    mock_response = {"id": model_id, "status": "success", "message": "Model updated successfully"}
+    mock_response = {
+        "id": model_id,
+        "status": "success",
+        "message": "Model updated successfully",
+    }
 
     # Mock the POST request
     requests_mock.post(f"{client._base_url}/model/update", json=mock_response)
@@ -543,7 +646,11 @@ def test_update_unauthorized_error(client, requests_mock):
     model_params = {"model": "openai/gpt-4"}
 
     # Mock a 401 response
-    requests_mock.post(f"{client._base_url}/model/update", status_code=401, json={"error": "Unauthorized"})
+    requests_mock.post(
+        f"{client._base_url}/model/update",
+        status_code=401,
+        json={"error": "Unauthorized"},
+    )
 
     with pytest.raises(UnauthorizedError):
         client.update(model_id=model_id, model_params=model_params)
@@ -555,7 +662,11 @@ def test_update_404_error(client, requests_mock):
     model_params = {"model": "openai/gpt-4"}
 
     # Mock a 404 response
-    requests_mock.post(f"{client._base_url}/model/update", status_code=404, json={"error": "Model not found"})
+    requests_mock.post(
+        f"{client._base_url}/model/update",
+        status_code=404,
+        json={"error": "Model not found"},
+    )
 
     with pytest.raises(NotFoundError) as exc_info:
         client.update(model_id=model_id, model_params=model_params)
@@ -585,7 +696,11 @@ def test_update_other_errors(client, requests_mock):
     model_params = {"model": "openai/gpt-4"}
 
     # Mock a 500 response
-    requests_mock.post(f"{client._base_url}/model/update", status_code=500, json={"error": "Internal Server Error"})
+    requests_mock.post(
+        f"{client._base_url}/model/update",
+        status_code=500,
+        json={"error": "Internal Server Error"},
+    )
 
     with pytest.raises(requests.exceptions.HTTPError) as exc_info:
         client.update(model_id=model_id, model_params=model_params)

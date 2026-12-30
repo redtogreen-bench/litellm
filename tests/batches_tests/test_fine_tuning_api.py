@@ -541,7 +541,6 @@ async def test_mock_openai_retrieve_fine_tune_job():
     client = AsyncOpenAI(api_key="fake-api-key")
 
     with patch.object(client.fine_tuning.jobs, "retrieve") as mock_retrieve:
-
         response = await litellm.aretrieve_fine_tuning_job(
             fine_tuning_job_id="ft-123", client=client
         )

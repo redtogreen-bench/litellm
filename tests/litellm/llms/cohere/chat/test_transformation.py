@@ -18,7 +18,11 @@ class TestCohereTransform:
 
     def test_map_cohere_params(self):
         """Test that parameters are correctly mapped"""
-        test_params = {"temperature": 0.7, "max_tokens": 200, "max_completion_tokens": 256}
+        test_params = {
+            "temperature": 0.7,
+            "max_tokens": 200,
+            "max_completion_tokens": 256,
+        }
 
         result = self.config.map_openai_params(
             non_default_params=test_params,
@@ -32,7 +36,10 @@ class TestCohereTransform:
 
     def test_cohere_max_tokens_backward_compat(self):
         """Test that parameters are correctly mapped"""
-        test_params = {"temperature": 0.7, "max_tokens": 200,}
+        test_params = {
+            "temperature": 0.7,
+            "max_tokens": 200,
+        }
 
         result = self.config.map_openai_params(
             non_default_params=test_params,

@@ -50,7 +50,6 @@ async def test_db_health_readiness_check_with_prisma_error(prisma_error):
         "litellm.proxy.proxy_server.general_settings",
         {"allow_requests_on_db_unavailable": True},
     ):
-
         # Call the function
         result = await _db_health_readiness_check()
 
@@ -92,7 +91,6 @@ async def test_db_health_readiness_check_with_error_and_flag_off(prisma_error):
         "litellm.proxy.proxy_server.general_settings",
         {"allow_requests_on_db_unavailable": False},
     ):
-
         # The function should raise the exception
         with pytest.raises(Exception) as excinfo:
             await _db_health_readiness_check()

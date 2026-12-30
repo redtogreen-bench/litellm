@@ -400,9 +400,7 @@ async def test_image_generation_async_additional_params():
 
 
 def test_get_supported_openai_params():
-
     class MyCustomLLM(CustomLLM):
-
         # This is what `get_supported_openai_params` should be returning:
         def get_supported_openai_params(self, model: str) -> list[str]:
             return [

@@ -14,12 +14,10 @@ from litellm.proxy.utils import ProxyLogging
 
 
 class TestProxyBaseLLMRequestProcessing:
-
     @pytest.mark.asyncio
     async def test_common_processing_pre_call_logic_pre_call_hook_receives_litellm_call_id(
         self, monkeypatch
     ):
-
         processing_obj = ProxyBaseLLMRequestProcessing(data={})
         mock_request = MagicMock(spec=Request)
         mock_request.headers = {}
@@ -48,15 +46,16 @@ class TestProxyBaseLLMRequestProcessing:
         route_type = "acompletion"
 
         # Call the actual method.
-        returned_data, logging_obj = (
-            await processing_obj.common_processing_pre_call_logic(
-                request=mock_request,
-                general_settings=mock_general_settings,
-                user_api_key_dict=mock_user_api_key_dict,
-                proxy_logging_obj=mock_proxy_logging_obj,
-                proxy_config=mock_proxy_config,
-                route_type=route_type,
-            )
+        (
+            returned_data,
+            logging_obj,
+        ) = await processing_obj.common_processing_pre_call_logic(
+            request=mock_request,
+            general_settings=mock_general_settings,
+            user_api_key_dict=mock_user_api_key_dict,
+            proxy_logging_obj=mock_proxy_logging_obj,
+            proxy_config=mock_proxy_config,
+            route_type=route_type,
         )
 
         mock_proxy_logging_obj.pre_call_hook.assert_called_once()

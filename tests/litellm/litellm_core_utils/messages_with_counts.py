@@ -410,8 +410,8 @@ inner_object = {
         }
     ],
     "tool_choice": "none",
-    "count": 65, 
-    "count-tolerate" : 67 #over by 2
+    "count": 65,
+    "count-tolerate": 67,  # over by 2
 }
 """
 namespace functions {
@@ -459,7 +459,7 @@ inner_object_with_enum_only = {
     ],
     "tool_choice": "none",
     "count": 73,
-    "count-tolerate" : 74 #over by 1
+    "count-tolerate": 74,  # over by 1
 }
 """
 namespace functions {
@@ -511,7 +511,7 @@ inner_object_with_enum = {
     ],
     "tool_choice": "none",
     "count": 89,
-    "count-tolerate" : 92, #over by 3
+    "count-tolerate": 92,  # over by 3
 }
 """
 namespace functions {
@@ -568,8 +568,8 @@ inner_object_and_string = {
         }
     ],
     "tool_choice": "none",
-    "count": 103,  
-    "count-tolerate" : 106, #over by 3
+    "count": 103,
+    "count-tolerate": 106,  # over by 3
 }
 """
 namespace functions {

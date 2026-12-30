@@ -792,9 +792,9 @@ async def test_add_litellm_data_to_request_duplicate_tags(
             {"service_account_settings": {"enforced_params": ["user"]}},
             UserAPIKeyAuth(
                 api_key="test_api_key",
-                user_id="test_user_id", 
+                user_id="test_user_id",
                 org_id="test_org_id",
-                metadata={"service_account_id": "test_service_account_id"}
+                metadata={"service_account_id": "test_service_account_id"},
             ),
             {},
             True,
@@ -829,7 +829,7 @@ async def test_add_litellm_data_to_request_duplicate_tags(
             {"service_account_settings": {"enforced_params": ["user"]}},
             UserAPIKeyAuth(
                 api_key="test_api_key",
-                metadata={"service_account_id": "test_service_account_id"}
+                metadata={"service_account_id": "test_service_account_id"},
             ),
             {"user": "test_user"},
             False,
@@ -1316,7 +1316,6 @@ async def test_get_user_info_for_proxy_admin(mock_team_data, mock_key_data):
         "litellm.proxy.proxy_server.prisma_client",
         MockPrismaClientDB(mock_team_data, mock_key_data),
     ):
-
         from litellm.proxy.management_endpoints.internal_user_endpoints import (
             _get_user_info_for_proxy_admin,
         )
@@ -1496,6 +1495,7 @@ async def test_end_user_transactions_reset():
             proxy_logging_obj=MagicMock(),
             end_user_list_transactions=end_user_list_transactions,
         )
+
 
 @pytest.mark.asyncio
 async def test_spend_logs_cleanup_after_error():

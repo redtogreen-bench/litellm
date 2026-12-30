@@ -238,4 +238,4 @@ def test_chat_completions_all_parameters(cli_runner, mock_chat_client):
         presence_penalty=0.5,
         frequency_penalty=0.5,
         user="test-user",
-    ) 
+    )

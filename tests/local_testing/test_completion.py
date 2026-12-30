@@ -131,6 +131,7 @@ def test_null_role_response():
 
         assert response.choices[0].message.role == "assistant"
 
+
 @pytest.mark.skip(reason="Cohere having RBAC issues")
 def test_completion_azure_command_r():
     try:
@@ -173,7 +174,6 @@ def test_completion_azure_ai_gpt_4o(api_base):
         pass
     except Exception as e:
         pytest.fail(f"Error occurred: {e}")
-
 
 
 def predibase_mock_post(url, data=None, json=None, headers=None, timeout=None):
@@ -1475,7 +1475,6 @@ HF Tests we should pass
 """
 
 
-
 @pytest.mark.parametrize(
     "provider", ["openai", "hosted_vllm", "lm_studio", "llamafile"]
 )  # "vertex_ai",
@@ -1623,7 +1622,6 @@ def mock_post(url, **kwargs):
         ]
     ]
     return mock_response
-
 
 
 def test_ollama_image():
@@ -3261,7 +3259,6 @@ def response_format_tests(response: litellm.ModelResponse):
 async def test_completion_bedrock_httpx_models(sync_mode, model):
     litellm.set_verbose = True
     try:
-
         if sync_mode:
             response = completion(
                 model=model,

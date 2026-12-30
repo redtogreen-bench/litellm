@@ -20,6 +20,7 @@ from litellm.types.llms.openai import (
 from litellm.llms.custom_httpx.http_handler import AsyncHTTPHandler
 from base_responses_api import BaseResponsesAPITest, validate_responses_api_response
 
+
 class TestOpenAIResponsesAPITest(BaseResponsesAPITest):
     def get_base_completion_call_args(self):
         return {
@@ -983,6 +984,7 @@ def test_basic_computer_use_preview_tool_call():
         "user": None,
         "metadata": {},
     }
+
     class MockResponse:
         def __init__(self, json_data, status_code):
             self._json_data = json_data
@@ -1002,21 +1004,23 @@ def test_basic_computer_use_preview_tool_call():
         # Call the responses API with computer_use_preview tool
         response = litellm.responses(
             model="openai/computer-use-preview",
-            tools=[{
-                "type": "computer_use_preview",
-                "display_width": 1024,
-                "display_height": 768,
-                "environment": "linux"  # other possible values: "mac", "windows", "ubuntu"
-            }],
+            tools=[
+                {
+                    "type": "computer_use_preview",
+                    "display_width": 1024,
+                    "display_height": 768,
+                    "environment": "linux",  # other possible values: "mac", "windows", "ubuntu"
+                }
+            ],
             input="Check the latest OpenAI news on bing.com.",
             reasoning={"summary": "concise"},
-            truncation="auto"
+            truncation="auto",
         )
 
         # Verify the request was made correctly
         mock_post.assert_called_once()
         request_body = json.loads(mock_post.call_args.kwargs["data"])
-        
+
         # Validate the request structure
         assert request_body["model"] == "computer-use-preview"
         assert len(request_body["tools"]) == 1
@@ -1024,12 +1028,11 @@ def test_basic_computer_use_preview_tool_call():
         assert request_body["tools"][0]["display_width"] == 1024
         assert request_body["tools"][0]["display_height"] == 768
         assert request_body["tools"][0]["environment"] == "linux"
-        
+
         # Check that reasoning was passed correctly
         assert request_body["reasoning"]["summary"] == "concise"
         assert request_body["truncation"] == "auto"
-        
+
         # Validate the input format
         assert isinstance(request_body["input"], str)
         assert request_body["input"] == "Check the latest OpenAI news on bing.com."
-        

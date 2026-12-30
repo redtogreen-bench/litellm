@@ -27,19 +27,19 @@ CONTENT_AND_TOOL_CALL = [
 ]
 
 _OPENHANDS_SYSTEM_MESSAGE = {
-        "content": [
-            {
-                "type": "text",
-                "text": "You are OpenHands agent, a helpful AI assistant that can "
-                "interact with a computer to solve tasks.\n\n<ROLE>\nYour primary "
-                "role is to assist users by executing commands, modifying code, and "
-                "solving technical problems effectively. You should be thorough, "
-                "methodical, and prioritize quality over speed.\n* If the user asks a "
-                "question, like 'why is X happening', don’t try to fix the problem. ",
-            }
-        ],
-        "role": "system",
-    }
+    "content": [
+        {
+            "type": "text",
+            "text": "You are OpenHands agent, a helpful AI assistant that can "
+            "interact with a computer to solve tasks.\n\n<ROLE>\nYour primary "
+            "role is to assist users by executing commands, modifying code, and "
+            "solving technical problems effectively. You should be thorough, "
+            "methodical, and prioritize quality over speed.\n* If the user asks a "
+            "question, like 'why is X happening', don’t try to fix the problem. ",
+        }
+    ],
+    "role": "system",
+}
 
 SYSTEM_LONG = [
     _OPENHANDS_SYSTEM_MESSAGE,

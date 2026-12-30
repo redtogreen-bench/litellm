@@ -62,7 +62,6 @@ def assert_langfuse_request_matches_expected(
 
     # Replace dynamic values in actual request body
     for item in actual_request_body["batch"]:
-
         # Replace IDs with expected IDs
         if item["type"] == "trace-create":
             item["id"] = expected_request_body["batch"][0]["id"]

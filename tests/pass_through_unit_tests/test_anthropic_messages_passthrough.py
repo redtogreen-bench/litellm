@@ -100,6 +100,7 @@ async def test_anthropic_messages_non_streaming():
     print(f"Non-streaming response: {json.dumps(response, indent=2)}")
     return response
 
+
 @pytest.mark.asyncio
 async def test_anthropic_messages_non_streaming_bedrock_invoke():
     """
@@ -127,6 +128,7 @@ async def test_anthropic_messages_non_streaming_bedrock_invoke():
 
     print(f"Non-streaming response: {json.dumps(response, indent=2)}")
     return response
+
 
 @pytest.mark.asyncio
 async def test_anthropic_messages_streaming():
@@ -518,7 +520,6 @@ async def test_anthropic_messages_with_extra_headers():
     return response
 
 
-
 @pytest.mark.asyncio
 async def test_anthropic_messages_with_thinking():
     """
@@ -529,7 +530,6 @@ async def test_anthropic_messages_with_thinking():
 
     # Set up test parameters
     messages = [{"role": "user", "content": "Hello, can you tell me a short joke?"}]
-
 
     # Create a mock response
     mock_response = MagicMock()
@@ -575,7 +575,6 @@ async def test_anthropic_messages_with_thinking():
     assert request_body["model"] == "claude-3-haiku-20240307"
     assert request_body["messages"] == messages
     assert request_body["thinking"] == {"budget_tokens": 100}
-
 
     # Verify the response was processed correctly
     assert response == mock_response.json.return_value

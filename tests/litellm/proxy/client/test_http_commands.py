@@ -113,4 +113,4 @@ def test_request_invalid_header(runner):
         obj={"base_url": "http://localhost:4000", "api_key": "sk-test-key"},
     )
     assert result.exit_code == 2  # Click error code for invalid parameter
-    assert "Invalid header format" in result.output 
+    assert "Invalid header format" in result.output

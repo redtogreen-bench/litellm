@@ -51,7 +51,10 @@ def test_info_request_no_auth(base_url):
     "base_url,expected",
     [
         ("http://localhost:8000", "http://localhost:8000/model_group/info"),
-        ("http://localhost:8000/", "http://localhost:8000/model_group/info"),  # With trailing slash
+        (
+            "http://localhost:8000/",
+            "http://localhost:8000/model_group/info",
+        ),  # With trailing slash
         ("https://api.example.com", "https://api.example.com/model_group/info"),
         ("http://127.0.0.1:3000", "http://127.0.0.1:3000/model_group/info"),
     ],
@@ -75,7 +78,10 @@ def test_info_with_mock_response(client, requests_mock):
             {
                 "model_group_name": "azure-group",
                 "models": ["azure-gpt-4", "azure-gpt-35"],
-                "litellm_params": {"api_base": "https://azure-endpoint.com", "api_version": "2023-05-15"},
+                "litellm_params": {
+                    "api_base": "https://azure-endpoint.com",
+                    "api_version": "2023-05-15",
+                },
             },
         ]
     }
@@ -90,7 +96,11 @@ def test_info_with_mock_response(client, requests_mock):
 
 def test_info_unauthorized_error(client, requests_mock):
     """Test that info raises UnauthorizedError for 401 responses"""
-    requests_mock.get(f"{client._base_url}/model_group/info", status_code=401, json={"error": "Invalid API key"})
+    requests_mock.get(
+        f"{client._base_url}/model_group/info",
+        status_code=401,
+        json={"error": "Invalid API key"},
+    )
 
     with pytest.raises(UnauthorizedError) as exc_info:
         client.info()
@@ -99,7 +109,11 @@ def test_info_unauthorized_error(client, requests_mock):
 
 def test_info_other_errors(client, requests_mock):
     """Test that info raises normal HTTPError for non-401 errors"""
-    requests_mock.get(f"{client._base_url}/model_group/info", status_code=500, json={"error": "Internal Server Error"})
+    requests_mock.get(
+        f"{client._base_url}/model_group/info",
+        status_code=500,
+        json={"error": "Internal Server Error"},
+    )
 
     with pytest.raises(requests.exceptions.HTTPError) as exc_info:
         client.info()

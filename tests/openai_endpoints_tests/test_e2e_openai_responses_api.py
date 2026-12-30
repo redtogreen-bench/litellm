@@ -81,7 +81,6 @@ def test_basic_response():
     response = client.responses.retrieve(response.id)
     print("GET response=", response)
 
-
     # delete the response
     delete_response = client.responses.delete(response.id)
     print("DELETE response=", delete_response)

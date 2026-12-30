@@ -53,7 +53,11 @@ def test_client_without_api_key(base_url):
 def test_completions_request_creation(client, base_url, api_key, sample_messages):
     """Test that completions creates a request with correct URL, headers, and body"""
     request = client.completions(
-        model="gpt-4", messages=sample_messages, temperature=0.7, max_tokens=100, return_request=True
+        model="gpt-4",
+        messages=sample_messages,
+        temperature=0.7,
+        max_tokens=100,
+        return_request=True,
     )
 
     # Check request method and URL
@@ -65,12 +69,19 @@ def test_completions_request_creation(client, base_url, api_key, sample_messages
     assert request.headers["Authorization"] == f"Bearer {api_key}"
 
     # Check request body
-    assert request.json == {"model": "gpt-4", "messages": sample_messages, "temperature": 0.7, "max_tokens": 100}
+    assert request.json == {
+        "model": "gpt-4",
+        "messages": sample_messages,
+        "temperature": 0.7,
+        "max_tokens": 100,
+    }
 
 
 def test_completions_minimal_request(client, sample_messages):
     """Test that completions works with only required parameters"""
-    request = client.completions(model="gpt-4", messages=sample_messages, return_request=True)
+    request = client.completions(
+        model="gpt-4", messages=sample_messages, return_request=True
+    )
 
     # Check request body has only required fields
     assert request.json == {"model": "gpt-4", "messages": sample_messages}
@@ -115,7 +126,10 @@ def test_completions_mock_response(client, sample_messages, requests_mock):
         "usage": {"prompt_tokens": 13, "completion_tokens": 7, "total_tokens": 20},
         "choices": [
             {
-                "message": {"role": "assistant", "content": "Hello! How can I help you today?"},
+                "message": {
+                    "role": "assistant",
+                    "content": "Hello! How can I help you today?",
+                },
                 "finish_reason": "stop",
                 "index": 0,
             }
@@ -128,13 +142,20 @@ def test_completions_mock_response(client, sample_messages, requests_mock):
     response = client.completions(model="gpt-4", messages=sample_messages)
 
     assert response == mock_response
-    assert response["choices"][0]["message"]["content"] == "Hello! How can I help you today?"
+    assert (
+        response["choices"][0]["message"]["content"]
+        == "Hello! How can I help you today?"
+    )
 
 
 def test_completions_unauthorized_error(client, sample_messages, requests_mock):
     """Test that completions raises UnauthorizedError for 401 responses"""
     # Mock a 401 response
-    requests_mock.post(f"{client._base_url}/chat/completions", status_code=401, json={"error": "Unauthorized"})
+    requests_mock.post(
+        f"{client._base_url}/chat/completions",
+        status_code=401,
+        json={"error": "Unauthorized"},
+    )
 
     with pytest.raises(UnauthorizedError):
         client.completions(model="gpt-4", messages=sample_messages)
@@ -143,7 +164,11 @@ def test_completions_unauthorized_error(client, sample_messages, requests_mock):
 def test_completions_other_errors(client, sample_messages, requests_mock):
     """Test that completions raises HTTPError for other error responses"""
     # Mock a 500 response
-    requests_mock.post(f"{client._base_url}/chat/completions", status_code=500, json={"error": "Internal Server Error"})
+    requests_mock.post(
+        f"{client._base_url}/chat/completions",
+        status_code=500,
+        json={"error": "Internal Server Error"},
+    )
 
     with pytest.raises(requests.exceptions.HTTPError) as exc_info:
         client.completions(model="gpt-4", messages=sample_messages)

@@ -81,7 +81,6 @@ class TestOpenRouterChatCompletionStreamingHandler:
 
 
 def test_openrouter_extra_body_transformation():
-
     transformed_request = OpenrouterConfig().transform_request(
         model="openrouter/deepseek/deepseek-chat",
         messages=[{"role": "user", "content": "Hello, world!"}],

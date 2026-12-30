@@ -2430,7 +2430,9 @@ def test_bedrock_process_empty_text_blocks():
     assert modified_message["content"][0]["text"] == "Please continue."
 
 
-@pytest.mark.skip(reason="Skipping test due to bedrock changing their response schema support. Come back to this.")
+@pytest.mark.skip(
+    reason="Skipping test due to bedrock changing their response schema support. Come back to this."
+)
 def test_nova_optional_params_tool_choice():
     try:
         litellm.drop_params = True
@@ -2450,7 +2452,12 @@ def test_nova_optional_params_tool_choice():
                         "parameters": {
                             "$defs": {
                                 "TurnDurationEnum": {
-                                    "enum": ["action", "encounter", "battle", "operation"],
+                                    "enum": [
+                                        "action",
+                                        "encounter",
+                                        "battle",
+                                        "operation",
+                                    ],
                                     "title": "TurnDurationEnum",
                                     "type": "string",
                                 }
@@ -2463,10 +2470,22 @@ def test_nova_optional_params_tool_choice():
                                 },
                                 "prompt": {"title": "Prompt", "type": "string"},
                                 "name": {"title": "Name", "type": "string"},
-                                "description": {"title": "Description", "type": "string"},
-                                "competitve": {"title": "Competitve", "type": "boolean"},
-                                "players_min": {"title": "Players Min", "type": "integer"},
-                                "players_max": {"title": "Players Max", "type": "integer"},
+                                "description": {
+                                    "title": "Description",
+                                    "type": "string",
+                                },
+                                "competitve": {
+                                    "title": "Competitve",
+                                    "type": "boolean",
+                                },
+                                "players_min": {
+                                    "title": "Players Min",
+                                    "type": "integer",
+                                },
+                                "players_max": {
+                                    "title": "Players Max",
+                                    "type": "integer",
+                                },
                                 "turn_duration": {
                                     "$ref": "#/$defs/TurnDurationEnum",
                                     "description": "how long the passing of a turn should represent for a game at this scale",
@@ -2490,6 +2509,7 @@ def test_nova_optional_params_tool_choice():
         )
     except litellm.APIConnectionError:
         pass
+
 
 class TestBedrockEmbedding(BaseLLMEmbeddingTest):
     def get_base_embedding_call_args(self) -> dict:
@@ -2972,7 +2992,8 @@ def test_bedrock_application_inference_profile():
     client = HTTPHandler()
     client2 = HTTPHandler()
 
-    tools = [{
+    tools = [
+        {
             "type": "function",
             "function": {
                 "name": "get_current_weather",
@@ -2990,11 +3011,10 @@ def test_bedrock_application_inference_profile():
                         },
                     },
                     "required": ["location"],
-                }
-            }
+                },
+            },
         }
     ]
-
 
     with patch.object(client, "post") as mock_post, patch.object(
         client2, "post"
@@ -3005,7 +3025,7 @@ def test_bedrock_application_inference_profile():
                 messages=[{"role": "user", "content": "Hello, how are you?"}],
                 model_id="arn:aws:bedrock:eu-central-1:000000000000:application-inference-profile/a0a0a0a0a0a0",
                 client=client,
-                tools=tools
+                tools=tools,
             )
         except Exception as e:
             print(e)
@@ -3015,7 +3035,7 @@ def test_bedrock_application_inference_profile():
                 model="bedrock/converse/arn:aws:bedrock:eu-central-1:000000000000:application-inference-profile/a0a0a0a0a0a0",
                 messages=[{"role": "user", "content": "Hello, how are you?"}],
                 client=client2,
-                tools=tools
+                tools=tools,
             )
         except Exception as e:
             print(e)
@@ -3028,5 +3048,3 @@ def test_bedrock_application_inference_profile():
             "https://bedrock-runtime.eu-central-1.amazonaws.com/"
         )
         assert mock_post2.call_args.kwargs["url"] == mock_post.call_args.kwargs["url"]
-
-

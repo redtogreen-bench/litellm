@@ -238,20 +238,25 @@ async def test_cohere_request_body_with_allowed_params():
     # Define test parameters
     test_response_format = {"type": "json"}
     test_reasoning_effort = "low"
-    test_tools = [{
-        "type": "function", 
-        "function": {
-            "name": "get_current_time", 
-            "description": "Get the current time in a given location.", 
-            "parameters": {
-                "type": "object", 
-                "properties": {
-                    "location": {"type": "string", "description": "The city name, e.g. San Francisco"}
+    test_tools = [
+        {
+            "type": "function",
+            "function": {
+                "name": "get_current_time",
+                "description": "Get the current time in a given location.",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "location": {
+                            "type": "string",
+                            "description": "The city name, e.g. San Francisco",
+                        }
+                    },
+                    "required": ["location"],
                 },
-                "required": ["location"]
-            }
+            },
         }
-    }]
+    ]
 
     client = AsyncHTTPHandler()
 
@@ -265,18 +270,18 @@ async def test_cohere_request_body_with_allowed_params():
                 response_format=test_response_format,
                 reasoning_effort=test_reasoning_effort,
                 tools=test_tools,
-                client=client
+                client=client,
             )
         except Exception:
             pass  # We only care about the request body validation
 
         # Verify the API call was made
         mock_post.assert_called_once()
-        
+
         # Get and parse the request body
         request_data = json.loads(mock_post.call_args.kwargs["data"])
         print(f"request_data: {request_data}")
-        
+
         # Validate request contains our specified parameters
         assert "allowed_openai_params" not in request_data
         assert request_data["response_format"] == test_response_format
