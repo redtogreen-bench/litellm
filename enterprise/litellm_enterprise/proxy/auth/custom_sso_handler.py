@@ -10,17 +10,16 @@ has already authenticated the user) and you need to extract user information fro
 custom headers or other request attributes.
 """
 
-from typing import TYPE_CHECKING, Dict, Optional, Union, cast
+from typing import TYPE_CHECKING, cast
 
 from fastapi import Request
 from fastapi.responses import RedirectResponse
 
 if TYPE_CHECKING:
-    from fastapi_sso.sso.base import OpenID
+    pass
 else:
-    from typing import Any as OpenID
+    pass
 
-from litellm.proxy.management_endpoints.types import CustomOpenID
 
 
 class EnterpriseCustomSSOHandler:
