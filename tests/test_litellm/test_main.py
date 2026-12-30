@@ -12,7 +12,7 @@ sys.path.insert(
 )  # Adds the parent directory to the system path
 
 import urllib.parse
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import litellm
 
@@ -169,7 +169,20 @@ async def test_url_with_format_param(model, sync_mode, monkeypatch):
             }
         ],
     }
-    with patch.object(client, "post", new=MagicMock()) as mock_client:
+    # Mock the image download so the test does not depend on an external URL.
+    # The mocked image is a jpeg, so the assertions below still verify that the
+    # user-provided "format" overrides the detected media type.
+    jpeg_data_url = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/wAALCAABAAEBAREA/8QAFAABAAAAAAAAAAAAAAAAAAAACf/EABQQAQAAAAAAAAAAAAAAAAAAAAD/2gAIAQEAAD8AKp//2Q=="
+    with patch.object(client, "post", new=MagicMock()) as mock_client, patch(
+        "litellm.litellm_core_utils.prompt_templates.factory.convert_url_to_base64",
+        return_value=jpeg_data_url,
+    ), patch(
+        "litellm.litellm_core_utils.prompt_templates.factory.BedrockImageProcessor.get_image_details",
+        return_value=("Zm9v", "image/jpeg"),
+    ), patch(
+        "litellm.litellm_core_utils.prompt_templates.factory.BedrockImageProcessor.get_image_details_async",
+        new=AsyncMock(return_value=("Zm9v", "image/jpeg")),
+    ):
         try:
             if sync_mode:
                 response = completion(**args, client=client)
