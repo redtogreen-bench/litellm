@@ -11,7 +11,10 @@ sys.path.insert(
 
 import time
 
-from litellm.litellm_core_utils.litellm_logging import Logging as LitellmLogging, set_callbacks
+from litellm.litellm_core_utils.litellm_logging import (
+    Logging as LitellmLogging,
+    set_callbacks,
+)
 
 
 @pytest.fixture
@@ -60,6 +63,8 @@ def test_sentry_sample_rate():
         else:
             if "SENTRY_API_SAMPLE_RATE" in os.environ:
                 del os.environ["SENTRY_API_SAMPLE_RATE"]
+
+
 def test_use_custom_pricing_for_model():
     from litellm.litellm_core_utils.litellm_logging import use_custom_pricing_for_model
 
