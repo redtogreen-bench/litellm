@@ -6844,7 +6844,10 @@ class ProviderConfigManager:
             return litellm.LiteLLMProxyChatConfig()
         elif litellm.LlmProviders.OPENAI == provider:
             return litellm.OpenAIGPTConfig()
-        elif litellm.LlmProviders.DIGITALOCEAN == provider:
+        elif litellm.LlmProviders.GITHUB_COPILOT == provider:
+            from litellm.llms.github_copilot.chat.transformation import GithubCopilotConfig
+            return GithubCopilotConfig()
+        elif getattr(litellm.LlmProviders, "DIGITALOCEAN", None) == provider:
             return litellm.DigitalOceanConfig()
         elif litellm.LlmProviders.NSCALE == provider:
             return litellm.NscaleConfig()
