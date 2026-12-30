@@ -173,6 +173,7 @@ def initialize_guardrails_ai(litellm_params, guardrail):
 
     return _guardrails_ai_callback
 
+
 def initialize_pangea(litellm_params, guardrail):
     from litellm.proxy.guardrails.guardrail_hooks.pangea import PangeaHandler
 

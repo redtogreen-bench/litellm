@@ -621,7 +621,6 @@ def get_file_ids_from_messages(messages: List[AllMessageValues]) -> List[str]:
     return file_ids
 
 
-
 def check_is_function_call(logging_obj: "LoggingClass") -> bool:
     from litellm.litellm_core_utils.prompt_templates.common_utils import (
         is_function_call,
@@ -634,6 +633,7 @@ def check_is_function_call(logging_obj: "LoggingClass") -> bool:
             return True
 
     return False
+
 
 def filter_value_from_dict(dictionary: dict, key: str, depth: int = 0) -> Any:
     """
@@ -686,5 +686,3 @@ def migrate_file_to_image_url(
     if format and isinstance(image_url_object["image_url"], dict):
         image_url_object["image_url"]["format"] = format
     return image_url_object
-
-
