@@ -1654,12 +1654,10 @@ async def ui_view_spend_logs(  # noqa: PLR0915
         default=50, description="Number of items per page", ge=1, le=100
     ),
     status_filter: Optional[str] = fastapi.Query(
-        default=None,
-        description="Filter logs by status (e.g., success, failure)"
+        default=None, description="Filter logs by status (e.g., success, failure)"
     ),
     model: Optional[str] = fastapi.Query(  # Add this new parameter
-        default=None,
-        description="Filter logs by model name"
+        default=None, description="Filter logs by model name"
     ),
     user_api_key_dict: UserAPIKeyAuth = Depends(user_api_key_auth),
 ):
@@ -1707,12 +1705,15 @@ async def ui_view_spend_logs(  # noqa: PLR0915
 
         # Build where conditions
         where_conditions: Dict[str, Any] = {
-            "startTime": {"gte": start_date_iso, "lte": end_date_iso} # Ensure date range is always applied
+            "startTime": {
+                "gte": start_date_iso,
+                "lte": end_date_iso,
+            }  # Ensure date range is always applied
         }
         if api_key:
             where_conditions["api_key"] = api_key
-        if user_id: 
-            where_conditions["user"] = user_id 
+        if user_id:
+            where_conditions["user"] = user_id
         if request_id:
             where_conditions["request_id"] = request_id
         if team_id:
