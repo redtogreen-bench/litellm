@@ -27,6 +27,33 @@ def add_api_keys_to_env(monkeypatch):
 
 
 @pytest.fixture
+def mock_image_url_fetch(monkeypatch):
+    """Avoid real network calls when converting image URLs to base64."""
+    from litellm.litellm_core_utils.prompt_templates import factory
+
+    image_data = "data:image/jpeg;base64,/9j/4AAQSkZJRg..."
+
+    monkeypatch.setattr(factory, "convert_url_to_base64", lambda url: image_data)
+
+    def _get_image_details(image_url):
+        return "/9j/4AAQSkZJRg...", "image/jpeg"
+
+    async def _get_image_details_async(image_url):
+        return "/9j/4AAQSkZJRg...", "image/jpeg"
+
+    monkeypatch.setattr(
+        factory.BedrockImageProcessor,
+        "get_image_details",
+        staticmethod(_get_image_details),
+    )
+    monkeypatch.setattr(
+        factory.BedrockImageProcessor,
+        "get_image_details_async",
+        staticmethod(_get_image_details_async),
+    )
+
+
+@pytest.fixture
 def openai_api_response():
     mock_response_data = {
         "id": "chatcmpl-B0W3vmiM78Xkgx7kI7dr7PC949DMS",
@@ -142,7 +169,7 @@ def test_completion_missing_role(openai_api_response):
 )
 @pytest.mark.parametrize("sync_mode", [True, False])
 @pytest.mark.asyncio
-async def test_url_with_format_param(model, sync_mode, monkeypatch):
+async def test_url_with_format_param(model, sync_mode, mock_image_url_fetch):
     from litellm import acompletion, completion
     from litellm.llms.custom_httpx.http_handler import AsyncHTTPHandler, HTTPHandler
 
